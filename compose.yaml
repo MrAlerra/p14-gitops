@@ -1,7 +1,10 @@
 services:
   web:
-    image: nginx:1.28-alpine
+    image: nginx:1.28-alpine        # versión inicial: nginx:1.27-alpine
     container_name: gitops-web
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:8084:80"
+    networks: [proxy-net]           # sin ports: se publica por NPM en gitops.internet4all.es
+
+networks:
+  proxy-net:
+    external: true
